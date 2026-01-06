@@ -1,13 +1,327 @@
 .postspage {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: black;
+    align-items: start;
+    padding: 5px 200px;
+    flex-direction: column;
+    min-height: calc(100vh - 150px);
+    background: rgb(25, 25, 25);
+    padding-bottom: 50px;
 }
 
 .nunito {
-    margin: 0;
-    padding: 0;
     font-family: "Nunito";
     color: white;
+    margin-bottom: 30px;
+    text-align: left;
 }
+
+.postscroll {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: calc(100vw - 400px);
+}
+
+.post {
+    font-family: "Nunito";
+    background: rgb(47, 47, 47);
+    box-shadow: 0px 5px rgb(19, 19, 19);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    overflow: hidden;
+}
+
+.post:hover {
+    transform: translateY(2px);
+    box-shadow: 0px 3px rgb(19, 19, 19);
+}
+
+.post:active {
+    transform: translateY(5px);
+    box-shadow: 0px 0px rgb(19, 19, 19);
+}
+
+.postHeader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.author {
+    font-weight: 700;
+}
+
+.title {
+    margin: 0;
+    font-size: 20px;
+}
+
+.description {
+    margin: 0;
+    color: rgb(201, 201, 201);
+    text-align: justify;
+
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.votes {
+    font-weight: 700;
+}
+.category {
+    background: red;
+    padding: 3px 8px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    background: rgba(0, 0, 0, 0.299);
+}
+
+.postFormSection {
+    width: calc(100vw - 400px);
+    background: rgb(47, 47, 47);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+    font-family: "Nunito";
+    color: white;
+    box-shadow: 0px 5px rgb(19, 19, 19);
+
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.postFormTitle {
+    margin: 0 0 12px 0;
+    font-size: 20px;
+
+}
+
+.postForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+}
+
+.postInput,
+.postTextarea {
+    background: rgb(34, 33, 33);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: white;
+    font-family: "Nunito";
+    font-size: 1rem;
+    font-weight: 600;
+   
+}
+
+.postTextarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+    display: block;
+    resize: none;
+    min-height: 200px;
+}
+
+.postInput:focus,
+.postTextarea:focus {
+    outline: none;
+}
+
+.postButton {
+    align-self: flex-end;
+    background: rgb(24, 24, 24);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-weight: bold;
+    font-size: 1.3rem;
+    cursor: pointer;
+    
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    font-family: "Nunito";
+}
+
+.postButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.wants {
+    background: rgb(48, 48, 48);
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 20px;
+    color: white;
+    font-family: "Nunito";
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    border-radius: 15px;
+    align-self: flex-end;
+
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.wants p {
+    margin: 0;
+    padding: 0;
+}
+
+.wantsbutton {
+    background: rgb(39, 39, 39);
+    color: white;
+    font-family: "Nunito";
+    padding: 5px 10px;
+    outline: none;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+.postFormSectionOut {
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    color: white;
+    font-family: "Nunito";
+    border-radius: 5px;
+    font-weight: bold;
+    background: rgb(27, 27, 27);
+    outline: none;
+    border: none;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+.bigScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.650);
+    top: 0;
+    left: 0;
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes focuEnter {
+    from {
+        transform: scale(0.94) translateY(10px);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+.focuPost {
+    width: 800px;
+    height: 600px;
+    background: linear-gradient(180deg, rgb(52, 52, 52), rgb(38, 38, 38));
+    border: 2px solid rgba(255, 255, 255, 0.184);
+    border-radius: 18px;
+    padding: 24px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.6),
+        inset 0 1px rgba(255, 255, 255, 0.05);
+
+    animation: focuEnter 0.18s ease-out;
+    color: white;
+    font-family: "Nunito";
+}
+.focuHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.focuAvatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.focuAuthor {
+    font-weight: 700;
+    font-size: 1.35rem;
+}
+
+.focuCategory {
+    margin-left: auto;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    background: rgb(47, 47, 47);
+}
+
+.focuTitle {
+    font-size: 1.6rem;
+    margin: 0;
+}
+
+.focuContent {
+    flex: 1;
+    color: rgb(220, 220, 220);
+    line-height: 1.6;
+    padding-right: 6px;
+
+    /* 🔧 correção */
+    overflow-y: auto;
+    overflow-x: hidden;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
+.focuFooter {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+}
+
+
